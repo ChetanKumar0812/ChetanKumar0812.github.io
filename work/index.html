@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case studies | CK Technologies</title>
+<meta name="description" content="How CK Technologies built billing, payroll, service and distribution apps for real businesses.">
+<meta name="theme-color" content="#16163F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">CK</span>CK Technologies</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="links">Menu</button>
+    <nav class="nav-links" id="links" aria-label="Main">
+      <a href="./" aria-current="page">Work</a>
+      <a href="../#services">Services</a>
+      <a href="../chetan/">About Chetan</a>
+      <a class="btn btn-dark" href="../#contact">Start a project</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero" style="padding-bottom:56px">
+  <div class="wrap">
+    <h1 style="max-width:12em">How we built each app</h1>
+    <p class="lead" style="margin-top:22px">The problem each business had, what we built, and what changed.</p>
+    <div class="jump"><a class="chip" href="#mj-enterprise">MJ Enterprise Software</a><a class="chip" href="#jewel-ledger">Jewel Ledger</a><a class="chip" href="#staff-attendance">Staff Attendance and Payroll</a><a class="chip" href="#motodesk">MotoDesk</a><a class="chip" href="#carenzo">Carenzo and Ice Bay</a></div>
+  </div>
+</section>
+
+<article class="case" id="mj-enterprise">
+  <div class="wrap case-grid">
+    <div>
+      <p class="client" style="color:var(--gold);font-weight:600;margin-bottom:8px">Mahaveer Jewellery</p>
+      <h2>MJ Enterprise Software</h2>
+      <dl class="facts"><div><dt>Status</dt><dd>In progress</dd></div><div><dt>Role</dt><dd>Design, build, support</dd></div><div><dt>Stack</dt><dd>Flutter, Spring Boot, MongoDB</dd></div></dl>
+      <h3>The problem</h3><p>The showroom's billing depended on manual calculations for old-gold exchange, wastage and hallmark items, which slowed the counter and caused mistakes.</p>
+      <h3>What we built</h3><ul><li>GST billing with bill numbers by shop, bill type, financial year and month</li><li>Old-gold exchange that works out pure weight from purity and handles wastage both ways</li><li>Separate handling for hallmark items so a rate change never touches them</li><li>Printing through a backend print service, since phone printer discovery fails on Android</li><li>Shop settings saved centrally so nothing is lost on restart</li></ul>
+      <h3>The result</h3><p>Counter staff create a complete GST bill, including exchange gold, from one screen.</p>
+    </div>
+    <div class="gallery"><div class="phone"><div class="screen"><img src="../assets/screens/mj-enterprise-1.png" alt="MJ Enterprise Software screen 1" loading="lazy"><p class="soon"><b>Screen 1</b>Coming soon</p></div></div><div class="phone"><div class="screen"><img src="../assets/screens/mj-enterprise-2.png" alt="MJ Enterprise Software screen 2" loading="lazy"><p class="soon"><b>Screen 2</b>Coming soon</p></div></div><div class="phone"><div class="screen"><img src="../assets/screens/mj-enterprise-3.png" alt="MJ Enterprise Software screen 3" loading="lazy"><p class="soon"><b>Screen 3</b>Coming soon</p></div></div></div>
+  </div>
+</article>
+<article class="case" id="jewel-ledger">
+  <div class="wrap case-grid">
+    <div>
+      <p class="client" style="color:var(--gold);font-weight:600;margin-bottom:8px">Mahaveer Jewellery</p>
+      <h2>Jewel Ledger</h2>
+      <dl class="facts"><div><dt>Status</dt><dd>Completed</dd></div><div><dt>Role</dt><dd>Design, build, support</dd></div><div><dt>Stack</dt><dd>Flutter, Spring Boot, MongoDB, JWT</dd></div></dl>
+      <h3>The problem</h3><p>Transactions and balances were kept in notebooks, making it hard to check who owed what.</p>
+      <h3>What we built</h3><ul><li>Ledger of transactions and running balances</li><li>Secure sign-in with JWT tokens</li><li>A full production-readiness audit: API tests, widget tests, duplicate code and MongoDB query speed</li></ul>
+      <h3>The result</h3><p>The shop's accounts live in one secure app, available on phone and desktop.</p>
+    </div>
+    <div class="gallery"><div class="phone"><div class="screen"><img src="../assets/screens/jewel-ledger-1.png" alt="Jewel Ledger screen 1" loading="lazy"><p class="soon"><b>Screen 1</b>Coming soon</p></div></div><div class="phone"><div class="screen"><img src="../assets/screens/jewel-ledger-2.png" alt="Jewel Ledger screen 2" loading="lazy"><p class="soon"><b>Screen 2</b>Coming soon</p></div></div><div class="phone"><div class="screen"><img src="../assets/screens/jewel-ledger-3.png" alt="Jewel Ledger screen 3" loading="lazy"><p class="soon"><b>Screen 3</b>Coming soon</p></div></div></div>
+  </div>
+</article>
+<article class="case" id="staff-attendance">
+  <div class="wrap case-grid">
+    <div>
+      <p class="client" style="color:var(--gold);font-weight:600;margin-bottom:8px">Mahaveer Jewellery</p>
+      <h2>Staff Attendance and Payroll</h2>
+      <dl class="facts"><div><dt>Status</dt><dd>Completed</dd></div><div><dt>Role</dt><dd>Design, build, support</dd></div><div><dt>Stack</dt><dd>Flutter, Spring Boot, MongoDB, ZKTeco</dd></div></dl>
+      <h3>The problem</h3><p>Attendance was read off the fingerprint machine by hand and salary was worked out on paper.</p>
+      <h3>What we built</h3><ul><li>Live connection to ZKTeco ZLM60 fingerprint machines; punches arrive within about 10 seconds</li><li>Fingerprint and PIN login for staff</li><li>Cash sheets confirmed with a signature</li><li>Payroll reports as PDF</li><li>Free iPhone installation for staff using SideStore</li></ul>
+      <h3>The result</h3><p>Attendance and salary run automatically, and the app uses about 71% less CPU after optimisation.</p>
+    </div>
+    <div class="gallery"><div class="phone"><div class="screen"><img src="../assets/screens/staff-attendance-1.png" alt="Staff Attendance and Payroll screen 1" loading="lazy"><p class="soon"><b>Screen 1</b>Coming soon</p></div></div><div class="phone"><div class="screen"><img src="../assets/screens/staff-attendance-2.png" alt="Staff Attendance and Payroll screen 2" loading="lazy"><p class="soon"><b>Screen 2</b>Coming soon</p></div></div><div class="phone"><div class="screen"><img src="../assets/screens/staff-attendance-3.png" alt="Staff Attendance and Payroll screen 3" loading="lazy"><p class="soon"><b>Screen 3</b>Coming soon</p></div></div></div>
+  </div>
+</article>
+<article class="case" id="motodesk">
+  <div class="wrap case-grid">
+    <div>
+      <p class="client" style="color:var(--gold);font-weight:600;margin-bottom:8px">BGAUSS EV service centre</p>
+      <h2>MotoDesk</h2>
+      <dl class="facts"><div><dt>Status</dt><dd>Completed</dd></div><div><dt>Role</dt><dd>Design, build, support</dd></div><div><dt>Stack</dt><dd>Flutter, Supabase</dd></div></dl>
+      <h3>The problem</h3><p>Service bookings came in by phone calls and were tracked on paper job cards.</p>
+      <h3>What we built</h3><ul><li>Customer app to book a service slot</li><li>Staff app for bookings, job cards and billing</li><li>Bookings can be made by customers or by staff</li><li>Light and dark themes</li></ul>
+      <h3>The result</h3><p>The service centre runs bookings, job cards and bills from one system.</p>
+    </div>
+    <div class="gallery"><div class="phone"><div class="screen"><img src="../assets/screens/motodesk-1.png" alt="MotoDesk screen 1" loading="lazy"><p class="soon"><b>Screen 1</b>Coming soon</p></div></div><div class="phone"><div class="screen"><img src="../assets/screens/motodesk-2.png" alt="MotoDesk screen 2" loading="lazy"><p class="soon"><b>Screen 2</b>Coming soon</p></div></div><div class="phone"><div class="screen"><img src="../assets/screens/motodesk-3.png" alt="MotoDesk screen 3" loading="lazy"><p class="soon"><b>Screen 3</b>Coming soon</p></div></div></div>
+  </div>
+</article>
+<article class="case" id="carenzo">
+  <div class="wrap case-grid">
+    <div>
+      <p class="client" style="color:var(--gold);font-weight:600;margin-bottom:8px">Carenzo distribution and Ice Bay franchises</p>
+      <h2>Carenzo and Ice Bay</h2>
+      <dl class="facts"><div><dt>Status</dt><dd>Completed</dd></div><div><dt>Role</dt><dd>Design, build, support</dd></div><div><dt>Stack</dt><dd>Flutter, Supabase · iOS, Android, Web</dd></div></dl>
+      <h3>The problem</h3><p>The distributor took franchise orders on WhatsApp and tracked stock, credit and expiry dates by hand.</p>
+      <h3>What we built</h3><ul><li>GST billing with bank, UPI and FSSAI details on every bill</li><li>Stock sold earliest-expiry first, with near-expiry and low-stock alerts</li><li>Credit limits per franchise and payments cleared oldest-first</li><li>Orders to the main company sent as WhatsApp lists and tracked on receipt</li><li>True profit without GST, exported to PDF or Excel</li></ul>
+      <h3>The result</h3><p>One owner runs purchasing, stock, franchise billing and profit from a single app.</p>
+    </div>
+    <div class="gallery"><div class="phone"><div class="screen"><img src="../assets/screens/carenzo-1.png" alt="Carenzo and Ice Bay screen 1" loading="lazy"><p class="soon"><b>Screen 1</b>Coming soon</p></div></div><div class="phone"><div class="screen"><img src="../assets/screens/carenzo-2.png" alt="Carenzo and Ice Bay screen 2" loading="lazy"><p class="soon"><b>Screen 2</b>Coming soon</p></div></div><div class="phone"><div class="screen"><img src="../assets/screens/carenzo-3.png" alt="Carenzo and Ice Bay screen 3" loading="lazy"><p class="soon"><b>Screen 3</b>Coming soon</p></div></div></div>
+  </div>
+</article>
+<section class="dark">
+  <div class="wrap founder" style="grid-template-columns:1fr auto">
+    <div><h2 style="font-size:clamp(28px,3vw,38px);margin-bottom:12px">Need something like this?</h2><p class="lead">Tell us how your business works and we'll show you the first screens.</p></div>
+    <a class="btn btn-line" href="../#contact">Start a project</a>
+  </div>
+</section>
+</main>
+<footer><div class="wrap foot"><span>© <span data-year>2026</span> CK Technologies, Thirukoilur</span><span><a href="../">Home</a> &nbsp;·&nbsp; <a href="../chetan/">About Chetan</a></span></div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

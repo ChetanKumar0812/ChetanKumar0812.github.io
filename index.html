@@ -1,1126 +1,250 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090710">
-  <meta name="description" content="CK Technologies builds mobile applications, custom business software, jewellery management solutions and modern websites.">
-  <meta name="robots" content="index, follow">
-  <title>CK Technologies | Software. Technology. Innovation.</title>
-
-  <style>
-    :root {
-      --bg: #090710;
-      --surface: #110e1c;
-      --surface-light: #191329;
-      --purple: #a855f7;
-      --violet: #7c3aed;
-      --pink: #d8b4fe;
-      --text: #f8f7fc;
-      --muted: #aaa5b8;
-      --border: rgba(216,180,254,.14);
-      --max-width: 1160px;
-    }
-
-    * { box-sizing: border-box; }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 90px;
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
-
-    .container {
-      width: min(var(--max-width), calc(100% - 48px));
-      margin-inline: auto;
-    }
-
-    .ambient {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .ambient::before,
-    .ambient::after {
-      content: "";
-      position: absolute;
-      width: 520px;
-      height: 520px;
-      border-radius: 50%;
-      filter: blur(120px);
-      opacity: .18;
-    }
-
-    .ambient::before {
-      top: -230px;
-      left: -170px;
-      background: #7c3aed;
-    }
-
-    .ambient::after {
-      top: 400px;
-      right: -260px;
-      background: #a855f7;
-    }
-
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(9,7,16,.88);
-      backdrop-filter: blur(18px);
-      border-bottom: 1px solid rgba(255,255,255,.06);
-    }
-
-    .nav-inner {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 750;
-      letter-spacing: -.5px;
-      font-size: 19px;
-      white-space: nowrap;
-    }
-
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      border-radius: 12px;
-      background: linear-gradient(135deg,#a855f7,#6d28d9);
-      color: white;
-      box-shadow: 0 0 28px rgba(168,85,247,.24);
-      font-size: 14px;
-    }
-
-    .brand span:last-child span { color: var(--pink); }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 25px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .nav-links a:hover { color: white; }
-
-    .nav-links .nav-cta {
-      color: white;
-      padding: 10px 17px;
-      border: 1px solid rgba(216,180,254,.32);
-      border-radius: 10px;
-    }
-
-    .nav-links .nav-cta:hover {
-      background: rgba(168,85,247,.15);
-      border-color: var(--purple);
-    }
-
-    .menu-toggle {
-      display: none;
-      color: white;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      cursor: pointer;
-    }
-
-    .hero {
-      position: relative;
-      min-height: 630px;
-      display: flex;
-      align-items: center;
-      padding: 95px 0 100px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr .85fr;
-      align-items: center;
-      gap: 65px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--pink);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 2.1px;
-      text-transform: uppercase;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 24px;
-      height: 1px;
-      background: var(--purple);
-    }
-
-    h1 {
-      max-width: 730px;
-      margin: 22px 0;
-      font-size: clamp(42px,6.2vw,76px);
-      line-height: 1.04;
-      letter-spacing: -3.8px;
-      font-weight: 750;
-    }
-
-    .gradient-text {
-      background: linear-gradient(100deg,#e9d5ff,#c084fc 55%,#8b5cf6);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero-copy {
-      max-width: 570px;
-      color: var(--muted);
-      font-size: 17px;
-      line-height: 1.9;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 32px;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      min-height: 48px;
-      padding: 0 21px;
-      border-radius: 11px;
-      font-weight: 650;
-      font-size: 14px;
-      transition: transform .2s, box-shadow .2s, background .2s;
-      cursor: pointer;
-    }
-
-    .button:hover { transform: translateY(-2px); }
-
-    .button-primary {
-      color: white;
-      background: linear-gradient(120deg,#9333ea,#6d28d9);
-      box-shadow: 0 8px 32px rgba(124,58,237,.23);
-    }
-
-    .button-primary:hover {
-      box-shadow: 0 12px 38px rgba(124,58,237,.38);
-    }
-
-    .button-secondary {
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,.025);
-      color: #eee7f8;
-    }
-
-    .button-secondary:hover { background: var(--surface-light); }
-
-    .hero-note {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 35px;
-      color: #91899f;
-      font-size: 12px;
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #c084fc;
-      box-shadow: 0 0 12px #a855f7;
-    }
-
-    .visual {
-      position: relative;
-      display: grid;
-      place-items: center;
-      min-height: 390px;
-    }
-
-    .orbit {
-      position: absolute;
-      width: min(100%,370px);
-      aspect-ratio: 1;
-      border: 1px solid rgba(192,132,252,.17);
-      border-radius: 50%;
-      animation: rotate 32s linear infinite;
-    }
-
-    .orbit::before,
-    .orbit::after {
-      content: "";
-      position: absolute;
-      border-radius: 50%;
-    }
-
-    .orbit::before {
-      inset: 26px;
-      border: 1px dashed rgba(192,132,252,.16);
-    }
-
-    .orbit::after {
-      top: 12%;
-      left: 17%;
-      width: 10px;
-      height: 10px;
-      background: #d8b4fe;
-      box-shadow: 0 0 22px #a855f7;
-    }
-
-    .core {
-      width: 205px;
-      height: 205px;
-      display: grid;
-      place-items: center;
-      border: 1px solid rgba(216,180,254,.25);
-      border-radius: 42px;
-      transform: rotate(-8deg);
-      background:
-        radial-gradient(circle at 30% 20%,rgba(168,85,247,.26),transparent 55%),
-        linear-gradient(145deg,#211531,#100c19 70%);
-      box-shadow: 0 0 100px rgba(124,58,237,.19),
-        inset 0 1px rgba(255,255,255,.08);
-    }
-
-    .core-inner { text-align: center; transform: rotate(8deg); }
-
-    .core-symbol {
-      font-size: 48px;
-      font-weight: 800;
-      letter-spacing: -5px;
-      background: linear-gradient(120deg,white,#c084fc);
-      color: transparent;
-      -webkit-background-clip: text;
-      background-clip: text;
-    }
-
-    .core-label {
-      color: #c4b5d8;
-      font-size: 10px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-    }
-
-    .float-card {
-      position: absolute;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 13px 16px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: rgba(19,14,31,.9);
-      backdrop-filter: blur(14px);
-      box-shadow: 0 16px 40px rgba(0,0,0,.24);
-      animation: float 5s ease-in-out infinite;
-    }
-
-    .float-card .mini-icon {
-      width: 35px;
-      height: 35px;
-      display: grid;
-      place-items: center;
-      border-radius: 10px;
-      background: rgba(168,85,247,.15);
-      color: #d8b4fe;
-      font-size: 17px;
-    }
-
-    .float-card strong { display: block; font-size: 12px; }
-    .float-card small { color: var(--muted); font-size: 10px; }
-    .card-one { top: 35px; right: -4px; }
-    .card-two { bottom: 42px; left: -14px; animation-delay: -2s; }
-
-    section { padding: 100px 0; }
-
-    .section-head {
-      max-width: 700px;
-      margin-bottom: 42px;
-    }
-
-    .section-head h2 {
-      margin: 13px 0;
-      font-size: clamp(32px,4.5vw,49px);
-      line-height: 1.15;
-      letter-spacing: -1.8px;
-    }
-
-    .section-head p {
-      color: var(--muted);
-      font-size: 16px;
-      line-height: 1.85;
-    }
-
-    .about-panel {
-      display: grid;
-      grid-template-columns: .8fr 1.2fr;
-      gap: 55px;
-      padding: 45px;
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      background: linear-gradient(135deg,rgba(25,19,41,.9),rgba(14,11,22,.8));
-    }
-
-    .about-tag {
-      align-self: start;
-      padding: 25px;
-      border: 1px solid rgba(168,85,247,.2);
-      border-radius: 18px;
-      background: radial-gradient(circle at top left,rgba(124,58,237,.18),transparent 70%);
-    }
-
-    .about-tag .big-mark {
-      font-size: 44px;
-      font-weight: 800;
-      letter-spacing: -4px;
-    }
-
-    .about-tag p { margin-bottom: 0; color: var(--muted); font-size: 13px; }
-    .about-copy h3 { margin: 0 0 14px; font-size: 25px; }
-    .about-copy p { color: var(--muted); line-height: 1.9; }
-
-    .principles {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 23px;
-    }
-
-    .principles span {
-      padding: 8px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: #d9c8ed;
-      font-size: 12px;
-    }
-
-    .services { background: rgba(255,255,255,.012); }
-
-    .service-grid {
-      display: grid;
-      grid-template-columns: repeat(2,minmax(0,1fr));
-      gap: 18px;
-    }
-
-    .service-card {
-      position: relative;
-      padding: 30px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      background: linear-gradient(145deg,rgba(25,19,41,.85),rgba(14,11,22,.9));
-      transition: border-color .25s, transform .25s;
-    }
-
-    .service-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(192,132,252,.5);
-    }
-
-    .service-icon {
-      width: 49px;
-      height: 49px;
-      display: grid;
-      place-items: center;
-      margin-bottom: 24px;
-      border: 1px solid rgba(192,132,252,.2);
-      border-radius: 14px;
-      background: rgba(168,85,247,.1);
-      color: #d8b4fe;
-      font-size: 22px;
-    }
-
-    .service-card h3 { margin: 0 0 10px; font-size: 20px; }
-    .service-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.85; }
-
-    /* Projects portfolio */
-    .projects-section { background: rgba(255,255,255,.012); }
-
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(3,minmax(0,1fr));
-      gap: 20px;
-    }
-
-    .project-card {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      border-radius: 19px;
-      background: linear-gradient(145deg,rgba(25,19,41,.94),rgba(14,11,22,.96));
-      transition: transform .25s,border-color .25s,box-shadow .25s;
-    }
-
-    .project-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(192,132,252,.55);
-      box-shadow: 0 18px 45px rgba(0,0,0,.2);
-    }
-
-    .project-art {
-      position: relative;
-      min-height: 155px;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse at 50% 0%,rgba(168,85,247,.28),transparent 70%),
-        linear-gradient(135deg,#1d1430,#100c19);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .project-art::before,
-    .project-art::after {
-      content: "";
-      position: absolute;
-      border: 1px solid rgba(216,180,254,.15);
-      border-radius: 50%;
-    }
-
-    .project-art::before { width: 170px; height: 170px; }
-    .project-art::after { width: 125px; height: 125px; }
-
-    .project-symbol {
-      position: relative;
-      z-index: 1;
-      width: 72px;
-      height: 72px;
-      display: grid;
-      place-items: center;
-      border: 1px solid rgba(216,180,254,.32);
-      border-radius: 22px;
-      background: rgba(18,12,30,.82);
-      box-shadow: 0 0 35px rgba(168,85,247,.18);
-      color: #e9d5ff;
-      font-size: 31px;
-      font-weight: 750;
-    }
-
-    .project-content {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 23px;
-    }
-
-    .project-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      margin-bottom: 15px;
-      padding: 6px 10px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      color: #d8b4fe;
-      font-size: 11px;
-      font-weight: 650;
-    }
-
-    .project-status::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #c084fc;
-    }
-
-    .project-status.development {
-      color: #fcd9a6;
-      border-color: rgba(251,191,36,.2);
-    }
-
-    .project-status.development::before { background: #fbbf24; }
-
-    .project-content h3 {
-      margin: 0 0 9px;
-      font-size: 19px;
-      letter-spacing: -.4px;
-    }
-
-    .project-content p {
-      margin: 0 0 20px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    .project-type {
-      margin-top: auto;
-      padding-top: 13px;
-      width: 100%;
-      border-top: 1px solid rgba(255,255,255,.06);
-      color: #bca9d4;
-      font-size: 11px;
-      letter-spacing: .5px;
-    }
-
-    .portfolio-note {
-      margin-top: 25px;
-      color: #8f899c;
-      font-size: 12px;
-      text-align: center;
-    }
-
-    .contact-panel {
-      position: relative;
-      padding: 60px 30px;
-      overflow: hidden;
-      text-align: center;
-      border: 1px solid rgba(192,132,252,.24);
-      border-radius: 26px;
-      background:
-        radial-gradient(ellipse at 50% 0%,rgba(124,58,237,.24),transparent 65%),
-        linear-gradient(145deg,#171024,#0e0b17);
-    }
-
-    .contact-panel h2 {
-      max-width: 680px;
-      margin: 16px auto;
-      font-size: clamp(32px,5vw,53px);
-      line-height: 1.13;
-      letter-spacing: -2px;
-    }
-
-    .contact-panel p {
-      max-width: 520px;
-      margin: 0 auto 27px;
-      color: var(--muted);
-      line-height: 1.85;
-    }
-
-    footer {
-      padding: 28px 0;
-      border-top: 1px solid rgba(255,255,255,.07);
-    }
-
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      color: #8f899c;
-      font-size: 12px;
-    }
-
-    .footer-inner strong { color: #d8b4fe; }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-
-    .footer-links a:hover { color: white; }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity .65s ease,transform .65s ease;
-    }
-
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    @keyframes rotate { to { transform: rotate(360deg); } }
-
-    @keyframes float {
-      0%,100% { transform: translateY(0); }
-      50% { transform: translateY(-9px); }
-    }
-
-    @media (max-width: 1000px) {
-      .nav-links { gap: 15px; }
-      .project-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-      .hero-grid { gap: 30px; }
-    }
-
-    @media (max-width: 800px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 15px; }
-      .hero { padding-top: 75px; }
-      .visual { min-height: 360px; }
-      .about-panel { grid-template-columns: 1fr; gap: 25px; }
-      .about-tag { max-width: 400px; }
-    }
-
-    @media (max-width: 640px) {
-      .container { width: min(calc(100% - 32px),var(--max-width)); }
-      .nav-inner { min-height: 68px; }
-      .brand { font-size: 17px; }
-      .brand-mark { width: 35px; height: 35px; }
-      .menu-toggle { display: block; }
-
-      .nav-links {
-        position: absolute;
-        top: 68px;
-        left: 0;
-        right: 0;
-        display: none;
-        align-items: stretch;
-        gap: 0;
-        padding: 12px 20px 20px;
-        border-bottom: 1px solid var(--border);
-        background: rgba(9,7,16,.98);
-      }
-
-      .nav-links.open { display: flex; flex-direction: column; }
-      .nav-links a { padding: 12px 5px; }
-      .nav-links .nav-cta { margin-top: 8px; text-align: center; }
-
-      .hero { min-height: auto; padding: 72px 0 45px; }
-      h1 { letter-spacing: -2.2px; }
-      .hero-copy { font-size: 15px; }
-      .hero-actions { align-items: stretch; }
-      .hero-actions .button { flex: 1 1 100%; }
-      .visual { min-height: 320px; }
-      .orbit { width: 270px; }
-      .core { width: 155px; height: 155px; border-radius: 32px; }
-      .core-symbol { font-size: 39px; }
-      .card-one { right: 0; top: 5px; }
-      .card-two { left: 0; bottom: 5px; }
-      .float-card { padding: 10px 11px; }
-      .float-card .mini-icon { width: 30px; height: 30px; }
-
-      section { padding: 72px 0; }
-      .section-head { margin-bottom: 28px; }
-      .about-panel { padding: 22px; }
-      .service-grid,.project-grid { grid-template-columns: 1fr; }
-      .service-card { padding: 24px; }
-      .project-art { min-height: 170px; }
-      .project-content { padding: 22px; }
-      .contact-panel { padding: 45px 22px; }
-      .footer-inner { flex-direction: column; align-items: flex-start; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,*::before,*::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-      }
-      .reveal { opacity: 1; transform: none; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CK Technologies | Business software for shops and service businesses</title>
+<meta name="description" content="CK Technologies builds billing, inventory, payroll and service apps for real businesses in Tamil Nadu. Flutter, Spring Boot, MongoDB and Supabase.">
+<meta name="theme-color" content="#16163F">
+<meta property="og:title" content="CK Technologies">
+<meta property="og:description" content="Billing, inventory, payroll and service apps built for real businesses.">
+<meta property="og:url" content="https://cktechnologies.online/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 </head>
-
 <body>
-  <div class="ambient" aria-hidden="true"></div>
 
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a class="brand" href="#home" aria-label="CK Technologies home">
-        <span class="brand-mark">CK</span>
-        <span>CK <span>Technologies.</span></span>
-      </a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">CK</span>CK Technologies</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="links">Menu</button>
+    <nav class="nav-links" id="links" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="chetan/">About Chetan</a>
+      <a class="btn btn-dark" href="#contact">Start a project</a>
+    </nav>
+  </div>
+</header>
 
-      <button class="menu-toggle" id="menuToggle"
-        aria-expanded="false" aria-controls="navLinks"
-        aria-label="Open navigation">
-        ☰
-      </button>
-
-      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-        <a class="nav-cta" href="#contact">Let's talk ↗</a>
-      </nav>
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Software that runs the shop floor.</h1>
+      <p class="lead">We build billing, stock, payroll and service apps for real businesses: jewellery showrooms, EV service centres and distributors. Every app is in daily use by the people it was made for.</p>
+      <div class="actions">
+        <a class="btn btn-dark" href="#work">See our work</a>
+        <a class="btn btn-line" href="#contact">Talk to us on WhatsApp</a>
+      </div>
+      <p class="place">Based in Thirukoilur, Tamil Nadu. Working with clients across the state.</p>
     </div>
-  </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div class="reveal">
-          <div class="eyebrow">Software · Technology · Innovation</div>
-
-          <h1>
-            We build technology that
-            <span class="gradient-text">moves business forward.</span>
-          </h1>
-
-          <p class="hero-copy">
-            CK Technologies develops practical digital solutions, mobile
-            applications and custom software that help businesses work
-            smarter, operate better and grow with confidence.
-          </p>
-
-          <div class="hero-actions">
-            <a class="button button-primary" href="#projects">
-              Explore our projects <span aria-hidden="true">↗</span>
-            </a>
-            <a class="button button-secondary" href="#about">
-              Discover CK Technologies
-            </a>
-          </div>
-
-          <div class="hero-note">
-            <span class="status-dot"></span>
-            Thoughtful technology. Practical solutions.
-          </div>
-        </div>
-
-        <div class="visual reveal" aria-label="CK Technologies brand illustration">
-          <div class="orbit"></div>
-          <div class="core">
-            <div class="core-inner">
-              <div class="core-symbol">CK.</div>
-              <div class="core-label">Technologies</div>
-            </div>
-          </div>
-
-          <div class="float-card card-one">
-            <div class="mini-icon" aria-hidden="true">✳</div>
-            <div>
-              <strong>Digital solutions</strong>
-              <small>Designed for real needs</small>
-            </div>
-          </div>
-
-          <div class="float-card card-two">
-            <div class="mini-icon" aria-hidden="true">⌘</div>
-            <div>
-              <strong>Built with purpose</strong>
-              <small>Focused on what matters</small>
-            </div>
-          </div>
-        </div>
+    <div class="receipt-stage" aria-label="Animated bill listing the businesses that run on CK Technologies software">
+      <div class="printer" aria-hidden="true"></div>
+      <div class="receipt" aria-hidden="true">
+        <div class="r-head">CK TECHNOLOGIES</div>
+        <div class="r-sub">Bill No. CK/26-27/0001</div>
+        <div class="r-rule"></div>
+        <div class="r-row"><span>Mahaveer Jewellery</span><span>LIVE</span></div>
+        <div class="r-row"><span>BGAUSS Service</span><span>LIVE</span></div>
+        <div class="r-row"><span>Carenzo Distribution</span><span>LIVE</span></div>
+        <div class="r-row"><span>Ice Bay Franchise</span><span>LIVE</span></div>
+        <div class="r-row"><span>Staff Payroll</span><span>LIVE</span></div>
+        <div class="r-rule"></div>
+        <div class="r-total"><span>Businesses served</span><span>4</span></div>
+        <div class="r-thanks">Thank you. Visit again.</div>
       </div>
-    </section>
+      <div class="stamp" aria-hidden="true">BUILT<br>&amp; LIVE</div>
+    </div>
+  </div>
+</section>
 
-    <section id="about">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="eyebrow">Who we are</div>
-          <h2>Technology with <span class="gradient-text">a purpose.</span></h2>
-          <p>
-            Good technology should make everyday work simpler, not more
-            complicated. We focus on useful, reliable and accessible software
-            built around the people and businesses that use it.
-          </p>
-        </div>
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="reveal">Apps our clients use every day</h2>
+      <p class="lead">Each one started as a conversation with the owner about how their business actually works.</p>
+    </div>
 
-        <div class="about-panel reveal">
-          <div class="about-tag">
-            <div class="big-mark">CK.</div>
-            <p>Turning business challenges into practical digital experiences.</p>
-          </div>
-
-          <div class="about-copy">
-            <h3>Practical thinking. Thoughtful engineering.</h3>
-            <p>
-              From custom business tools to mobile apps and web experiences,
-              our approach starts with understanding the problem. We aim to
-              create digital products that are straightforward to use,
-              dependable in daily work and ready to evolve as needs change.
-            </p>
-            <div class="principles">
-              <span>Purpose-driven</span>
-              <span>User-focused</span>
-              <span>Reliable by design</span>
-              <span>Built to evolve</span>
-            </div>
-          </div>
-        </div>
+    <div class="explorer">
+      <div class="tabs" role="tablist" aria-label="Projects" aria-orientation="vertical">
+        <button class="tab" role="tab" id="t-mj" aria-controls="p-mj" aria-selected="true"><strong>MJ Enterprise</strong><span>Jewellery ERP and GST billing</span></button>
+        <button class="tab" role="tab" id="t-jl" aria-controls="p-jl" aria-selected="false" tabindex="-1"><strong>Jewel Ledger</strong><span>Accounts for a jewellery shop</span></button>
+        <button class="tab" role="tab" id="t-sa" aria-controls="p-sa" aria-selected="false" tabindex="-1"><strong>Staff Attendance</strong><span>Biometric attendance and payroll</span></button>
+        <button class="tab" role="tab" id="t-md" aria-controls="p-md" aria-selected="false" tabindex="-1"><strong>MotoDesk</strong><span>EV service centre bookings</span></button>
+        <button class="tab" role="tab" id="t-cz" aria-controls="p-cz" aria-selected="false" tabindex="-1"><strong>Carenzo and Ice Bay</strong><span>Distribution and franchise orders</span></button>
       </div>
-    </section>
 
-    <section class="services" id="services">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="eyebrow">What we do</div>
-          <h2>Solutions built around <span class="gradient-text">your needs.</span></h2>
-          <p>
-            Technology services designed to solve real problems and support
-            better ways of working.
-          </p>
-        </div>
-
-        <div class="service-grid">
-          <article class="service-card reveal">
-            <div class="service-icon" aria-hidden="true">⌘</div>
-            <h3>Custom Software</h3>
-            <p>
-              Purpose-built applications shaped around your workflows,
-              requirements and business goals.
-            </p>
-          </article>
-
-          <article class="service-card reveal">
-            <div class="service-icon" aria-hidden="true">▣</div>
-            <h3>Mobile Applications</h3>
-            <p>
-              Cross-platform mobile experiences designed to be intuitive,
-              useful and accessible across devices.
-            </p>
-          </article>
-
-          <article class="service-card reveal">
-            <div class="service-icon" aria-hidden="true">◇</div>
-            <h3>Web Development</h3>
-            <p>
-              Responsive websites and modern web applications that present
-              your business clearly and professionally.
-            </p>
-          </article>
-
-          <article class="service-card reveal">
-            <div class="service-icon" aria-hidden="true">▤</div>
-            <h3>Business Solutions</h3>
-            <p>
-              Digital tools for inventory, operations and productivity that
-              help make everyday business tasks more manageable.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Portfolio -->
-    <section class="projects-section" id="projects">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="eyebrow">Our portfolio</div>
-          <h2>Ideas turned into <span class="gradient-text">applications.</span></h2>
-          <p>
-            A selection of applications and business software projects built
-            by CK Technologies, including completed work and projects in development.
-          </p>
-        </div>
-
-        <div class="project-grid">
-
-          <article class="project-card reveal">
-            <div class="project-art" aria-hidden="true">
-              <div class="project-symbol">Au</div>
-            </div>
-            <div class="project-content">
-              <span class="project-status">Completed</span>
-              <h3>Gold Calculator</h3>
-              <p>
-                A mobile application focused on gold calculations for
-                jewellery-related use cases.
-              </p>
-              <div class="project-type">MOBILE APPLICATION</div>
-            </div>
-          </article>
-
-          <article class="project-card reveal">
-            <div class="project-art" aria-hidden="true">
-              <div class="project-symbol">JL</div>
-            </div>
-            <div class="project-content">
-              <span class="project-status">Completed</span>
-              <h3>Jewel Ledger</h3>
-              <p>
-                Jewellery business ledger software designed to support
-                everyday jewellery shop workflows.
-              </p>
-              <div class="project-type">JEWELLERY SOFTWARE</div>
-            </div>
-          </article>
-
-          <article class="project-card reveal">
-            <div class="project-art" aria-hidden="true">
-              <div class="project-symbol">TT</div>
-            </div>
-            <div class="project-content">
-              <span class="project-status">Completed</span>
-              <h3>Tasty Treats</h3>
-              <p>
-                A food-focused mobile application developed for a
-                straightforward digital experience.
-              </p>
-              <div class="project-type">MOBILE APPLICATION</div>
-            </div>
-          </article>
-
-          <article class="project-card reveal">
-            <div class="project-art" aria-hidden="true">
-              <div class="project-symbol">Ag</div>
-            </div>
-            <div class="project-content">
-              <span class="project-status">Completed</span>
-              <h3>Silver Calculator</h3>
-              <p>
-                A mobile application focused on silver calculations
-                for silver-related business use.
-              </p>
-              <div class="project-type">MOBILE APPLICATION</div>
-            </div>
-          </article>
-
-          <article class="project-card reveal">
-            <div class="project-art" aria-hidden="true">
-              <div class="project-symbol">K</div>
-            </div>
-            <div class="project-content">
-              <span class="project-status">Completed</span>
-              <h3>Kulfi Applications</h3>
-              <p>
-                A combined portfolio entry for the Kulfi shop applications,
-                presented as one project group.
-              </p>
-              <div class="project-type">FOOD & RETAIL APPLICATIONS</div>
-            </div>
-          </article>
-
-          <article class="project-card reveal">
-            <div class="project-art" aria-hidden="true">
-              <div class="project-symbol">MJ</div>
-            </div>
-            <div class="project-content">
-              <span class="project-status development">In development</span>
-              <h3>MJ Enterprise Software</h3>
-              <p>
-                Business software in development to support enterprise
-                and operational workflows.
-              </p>
-              <div class="project-type">BUSINESS SOFTWARE</div>
-            </div>
-          </article>
-
-          <article class="project-card reveal">
-            <div class="project-art" aria-hidden="true">
-              <div class="project-symbol">HR</div>
-            </div>
-            <div class="project-content">
-              <span class="project-status development">In development</span>
-              <h3>MJ Staff Details</h3>
-              <p>
-                A staff details and attendance application currently
-                being developed.
-              </p>
-              <div class="project-type">STAFF MANAGEMENT</div>
-            </div>
-          </article>
-
-        </div>
-
-        <p class="portfolio-note">
-          Project illustrations are original CSS designs. They are not screenshots
-          of the actual applications.
-        </p>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="container">
-        <div class="contact-panel reveal">
-          <div class="eyebrow">Get in touch</div>
-          <h2>Have an idea? Let's <span class="gradient-text">build it.</span></h2>
-          <p>
-            Have a project in mind or a business challenge to solve?
-            Get in touch to discuss your requirements and explore the next step.
-          </p>
-          <a class="button button-primary"
-             href="mailto:info@cktechnologies.online?subject=Project%20Enquiry">
-            Start a conversation <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-inner">
       <div>
-        © <span id="year">2026</span>
-        <strong>CK Technologies.</strong> All rights reserved.
-      </div>
-      <div class="footer-links">
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-        <a href="#home">Back to top ↑</a>
+        <div class="panel" role="tabpanel" id="p-mj" aria-labelledby="t-mj">
+          <div class="panel-copy">
+            <p class="client">Mahaveer Jewellery · In progress</p>
+            <h3>MJ Enterprise Software</h3>
+            <p>A complete billing and stock system for a jewellery showroom, built around how the counter staff already work.</p>
+            <ul>
+              <li>GST bills numbered by financial year and month</li>
+              <li>Old-gold exchange with purity and wastage worked out automatically</li>
+              <li>Prints to the shop's network printer from any phone</li>
+            </ul>
+            <div class="stack"><span class="chip">Flutter</span><span class="chip">Spring Boot</span><span class="chip">MongoDB</span></div>
+            <a class="more" href="work/#mj-enterprise">Read the case study</a>
+          </div>
+          <div class="phone"><div class="screen"><img src="assets/screens/mj-enterprise-1.png" alt="MJ Enterprise billing screen" loading="lazy"><p class="soon"><b>MJ Enterprise</b>Screenshot coming soon</p></div></div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-jl" aria-labelledby="t-jl" hidden>
+          <div class="panel-copy">
+            <p class="client">Mahaveer Jewellery</p>
+            <h3>Jewel Ledger</h3>
+            <p>A ledger app that keeps the shop's transactions and balances in one secure place, on phone and desktop.</p>
+            <ul>
+              <li>Secure sign-in with JWT tokens</li>
+              <li>Audited for API tests, widget tests and database speed before launch</li>
+            </ul>
+            <div class="stack"><span class="chip">Flutter</span><span class="chip">Spring Boot</span><span class="chip">MongoDB</span><span class="chip">JWT</span></div>
+            <a class="more" href="work/#jewel-ledger">Read the case study</a>
+          </div>
+          <div class="phone"><div class="screen"><img src="assets/screens/jewel-ledger-1.png" alt="Jewel Ledger screen" loading="lazy"><p class="soon"><b>Jewel Ledger</b>Screenshot coming soon</p></div></div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-sa" aria-labelledby="t-sa" hidden>
+          <div class="panel-copy">
+            <p class="client">Mahaveer Jewellery</p>
+            <h3>Staff Attendance and Payroll</h3>
+            <p>Staff punch in on a fingerprint machine. The app picks up every punch within seconds and turns it into salary.</p>
+            <ul>
+              <li>Connected to ZKTeco biometric devices</li>
+              <li>Fingerprint and PIN login, signed cash sheets</li>
+              <li>Payroll reports as PDF; app made about 71% lighter on the phone</li>
+            </ul>
+            <div class="stack"><span class="chip">Flutter</span><span class="chip">Spring Boot</span><span class="chip">MongoDB</span><span class="chip">ZKTeco</span></div>
+            <a class="more" href="work/#staff-attendance">Read the case study</a>
+          </div>
+          <div class="phone"><div class="screen"><img src="assets/screens/staff-attendance-1.png" alt="Staff attendance screen" loading="lazy"><p class="soon"><b>Staff Attendance</b>Screenshot coming soon</p></div></div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-md" aria-labelledby="t-md" hidden>
+          <div class="panel-copy">
+            <p class="client">BGAUSS EV service centre</p>
+            <h3>MotoDesk</h3>
+            <p>Two apps for an electric scooter service centre: one for customers to book a service, one for staff to run the workshop.</p>
+            <ul>
+              <li>Customer booking app</li>
+              <li>Job cards and billing for staff</li>
+              <li>Light and dark themes</li>
+            </ul>
+            <div class="stack"><span class="chip">Flutter</span><span class="chip">Supabase</span></div>
+            <a class="more" href="work/#motodesk">Read the case study</a>
+          </div>
+          <div class="phone"><div class="screen"><img src="assets/screens/motodesk-1.png" alt="MotoDesk booking screen" loading="lazy"><p class="soon"><b>MotoDesk</b>Screenshot coming soon</p></div></div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-cz" aria-labelledby="t-cz" hidden>
+          <div class="panel-copy">
+            <p class="client">Carenzo and Ice Bay</p>
+            <h3>Carenzo and Ice Bay</h3>
+            <p>A distributor supplies Ice Bay franchises. Orders come in on WhatsApp; the app handles stock, GST bills, credit and profit.</p>
+            <ul>
+              <li>Stock sold earliest-expiry first, with expiry and low-stock alerts</li>
+              <li>Credit limits and payment tracking per franchise</li>
+              <li>True profit without GST, exported to PDF or Excel</li>
+            </ul>
+            <div class="stack"><span class="chip">Flutter</span><span class="chip">Supabase</span><span class="chip">iOS</span><span class="chip">Android</span><span class="chip">Web</span></div>
+            <a class="more" href="work/#carenzo">Read the case study</a>
+          </div>
+          <div class="phone"><div class="screen"><img src="assets/screens/carenzo-1.png" alt="Carenzo home screen" loading="lazy"><p class="soon"><b>Carenzo</b>Screenshot coming soon</p></div></div>
+        </div>
       </div>
     </div>
-  </footer>
 
-  <script>
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
+    <div class="also">
+      <p>We've also built</p>
+      <span class="chip">Gold Calculator</span><span class="chip">Silver Calculator</span><span class="chip">Kulfi shop apps</span><span class="chip">Tasty Treats</span>
+    </div>
+  </div>
+</section>
 
-    menuToggle.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation" : "Open navigation"
-      );
-      menuToggle.textContent = isOpen ? "✕" : "☰";
-    });
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="reveal">What we build</h2>
+      <p class="lead">If your business still runs on a notebook or a spreadsheet, we can turn it into an app.</p>
+    </div>
+    <div class="services">
+      <div class="service"><h3>Billing and GST</h3><p>Bills, receipts and GST reports that match your shop's numbering and print straight from a phone.</p></div>
+      <div class="service"><h3>Stock and inventory</h3><p>Tags, stock moves, expiry dates and low-stock alerts, so you always know what's on the shelf.</p></div>
+      <div class="service"><h3>Staff and payroll</h3><p>Attendance from fingerprint machines, salary sheets and signed cash records.</p></div>
+      <div class="service"><h3>Customer apps and websites</h3><p>Booking apps, order apps and websites that bring customers to your counter.</p></div>
+    </div>
+  </div>
+</section>
 
-    navLinks.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation");
-        menuToggle.textContent = "☰";
-      });
-    });
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="reveal">How a project runs</h2>
+      <p class="lead">You see the app screen by screen before anything goes live.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><b>Understand</b><p>We sit with you and learn how your business really works: bills, stock, staff and edge cases.</p></div>
+      <div class="step"><b>Show</b><p>You see each screen as a working demo and tell us what to change.</p></div>
+      <div class="step"><b>Build</b><p>We build it properly: tested, secure and fast on ordinary phones.</p></div>
+      <div class="step"><b>Support</b><p>We install it on Android, iPhone or web, train your staff and stay on call.</p></div>
+    </div>
+  </div>
+</section>
 
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
+<section class="dark">
+  <div class="wrap founder">
+    <div class="avatar"><img src="assets/chetan.jpg" alt="Chetan Kumar M" onerror="this.remove()">CK</div>
+    <div>
+      <h2 style="font-size:clamp(28px,3vw,38px);margin-bottom:12px">Built by Chetan Kumar M</h2>
+      <p class="lead">Founder and full-stack developer. M.Tech in Computer Science from SRM IST. I design, build and support every app myself, from the first meeting to the last bug fix.</p>
+    </div>
+    <a class="btn btn-line" href="chetan/">View my profile</a>
+  </div>
+</section>
 
-    const revealItems = document.querySelectorAll(".reveal");
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h2 class="reveal">Tell us what your business needs</h2>
+      <p class="lead" style="margin-top:18px">Send a message and we'll reply on WhatsApp, usually the same day.</p>
+      <div class="direct">
+        <a href="https://wa.me/917708003609">+91 77080 03609<small>WhatsApp or call</small></a>
+        <a href="mailto:info@cktechnologies.online">info@cktechnologies.online<small>Email</small></a>
+      </div>
+    </div>
+    <form id="enquiry" novalidate>
+      <label>Your name<input name="name" autocomplete="name" placeholder="Ravi Kumar"></label>
+      <label>Business name<input name="business" placeholder="Sri Lakshmi Jewellers"></label>
+      <label>What do you need?
+        <select name="need">
+          <option>Billing and GST</option>
+          <option>Stock and inventory</option>
+          <option>Staff and payroll</option>
+          <option>Customer app or website</option>
+          <option>Something else</option>
+        </select>
+      </label>
+      <label>Message<textarea name="message" placeholder="We have one showroom and want billing on phones."></textarea></label>
+      <p class="err" role="alert"></p>
+      <button class="btn btn-dark" type="submit">Send on WhatsApp</button>
+    </form>
+  </div>
+</section>
+</main>
 
-    if (
-      "IntersectionObserver" in window &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 });
+<footer>
+  <div class="wrap foot">
+    <span>© <span data-year>2026</span> CK Technologies, Thirukoilur</span>
+    <span><a href="work/">Case studies</a> &nbsp;·&nbsp; <a href="chetan/">About Chetan</a> &nbsp;·&nbsp; <a href="https://github.com/ChetanKumar0812">GitHub</a></span>
+  </div>
+</footer>
 
-      revealItems.forEach((item) => observer.observe(item));
-    } else {
-      revealItems.forEach((item) => item.classList.add("visible"));
-    }
-  </script>
+<script src="assets/site.js"></script>
 </body>
 </html>
